@@ -2,6 +2,38 @@
 
 Data: 2026-12-14. Base: [`briefing.md`](briefing.md) v1.0 e Claude Code 2.1.346. Este documento explica as decisões. O plano de execução fica em [`plano-fase-b.md`](plano-fase-b.md).
 
+## Decisão: o Percy fica adiado
+
+Decidido em 2026-12-14. Hoje só o problema 4 da lista abaixo é real, e o xtack já o resolve com `/xtack limpa as worktrees`. O Percy volta quando os problemas 1, 2 ou 3 aparecerem no dia a dia, o que deve acontecer com volume de PRs num time. A recomendação de construir dois scripts fica suspensa. O resto deste documento e o [`plano-fase-b.md`](plano-fase-b.md) ficam como ponto de partida para essa volta.
+
+O Percy só existe se resolver pelo menos um destes problemas:
+
+1. Vários PRs abertos ao mesmo tempo, em um ou mais repositórios.
+2. PRs que travam enquanto não há sessão aberta.
+3. A necessidade de aprovar antes que algo seja enviado, como o push de um conflito resolvido ou a resposta a uma review.
+4. Branches e worktrees que sobram depois do merge.
+
+## Fronteira entre o Percy e o xtack
+
+O xtack define como o Claude trabalha quando alguém pede. Ele executa a tarefa dentro de uma sessão, com skills, playbooks, agentes, regras de git e hooks. Ele não observa nada sozinho e não guarda estado entre sessões.
+
+O Percy cuida do que acontece quando ninguém está pedindo. Ele observa os PRs ao longo do tempo, decide quando algo precisa de ação, pede a sua aprovação e manda o xtack executar. Ele não reimplementa lógica de git.
+
+| Responsabilidade | Percy | xtack |
+| --- | --- | --- |
+| Observar todos os PRs, com ou sem sessão aberta | Sim | Não |
+| Guardar estado entre sessões e registrar o que foi feito | Sim | Não |
+| Decidir se e quando agir | Sim | Não |
+| Pedir aprovação antes de enviar algo | Sim | Não |
+| Trazer a base por merge e resolver conflito | Pede ao xtack | `/update-branch` |
+| Corrigir CI e responder review | Pede ao xtack | Playbook Babysit |
+| Limpar depois do merge | Pede ao xtack | Playbook Worktree cleanup |
+| Bloquear rebase, force, merge de PR e atribuição | Herda | Hooks e regras |
+
+Com essa fronteira, o concorrente do Percy é o `/steward`, e não o xtack. O `/steward` também observa e age, mas só num PR, só com a sessão aberta e sem pausa para aprovação.
+
+A análise abaixo não comparou o Percy com o Babysit, a `/update-branch` e o Worktree cleanup do xtack. A tabela acima corrige isso.
+
 Cada afirmação traz o rótulo da sua origem:
 
 - **doc**: está na documentação oficial, com o link em [Fontes](#fontes).

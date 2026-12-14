@@ -1,5 +1,7 @@
 # Percy: plano da Fase B
 
+**Suspenso em 2026-12-14.** Veja a decisão em [`levantamento-tecnico.md`](levantamento-tecnico.md#decisão-o-percy-fica-adiado).
+
 Este plano executa a recomendação de [`levantamento-tecnico.md`](levantamento-tecnico.md). Ele só começa depois que você aprovar o levantamento.
 
 ## O que muda
